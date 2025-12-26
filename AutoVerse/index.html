@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoVerse</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:"Helvetica Neue", sans-serif;
+  background:#000;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* === CANVAS === */
+#stars{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+}
+
+/* === HEADER === */
+header{
+  position:sticky;
+  top:0;
+  padding:16px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  backdrop-filter:blur(12px);
+  background:rgba(0,0,0,.55);
+  z-index:10;
+}
+
+.logo img{
+  height:42px;
+}
+
+nav a{
+  margin-left:20px;
+  text-decoration:none;
+  color:#fff;
+  font-weight:500;
+  transition:.3s;
+}
+
+nav a:hover{
+  color:#ff4444;
+}
+
+/* === HERO === */
+.hero{
+  height:80vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:0 20px;
+}
+
+.hero img{
+  width:420px;
+  max-width:90%;
+}
+
+.hero p{
+  margin-top:10px;
+  font-size:1.2rem;
+  color:#ddd;
+}
+
+/* === BRAND FILTER === */
+.brand-filter{
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  margin:40px auto;
+  flex-wrap:wrap;
+  
+}
+.brand-filters {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.brand-filter img{
+  width:60px;
+  cursor:pointer;
+  filter:grayscale(100%);
+  transition:.3s;
+}
+
+.brand-filter img:hover{
+  filter:grayscale(0%);
+  transform:scale(1.1);
+}
+
+.brand-filter button{
+  background:#ff4444;
+  color:#fff;
+  border:none;
+  padding:8px 20px;
+  border-radius:20px;
+  cursor:pointer;
+  font-weight:500;
+}
+
+/* === SECTIONS === */
+section{
+  padding:70px 20px;
+  max-width:1150px;
+  margin:auto;
+}
+
+h2{
+  text-align:center;
+  color:#ff4444;
+  font-size:2.1rem;
+  margin-bottom:35px;
+}
+
+/* === CAR GRID === */
+.car-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+}
+
+.car-card{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  padding:22px;
+  border-radius:16px;
+  text-align:center;
+  backdrop-filter:blur(6px);
+  transition:.35s ease;
+}
+
+.car-card:hover{
+  transform:translateY(-10px) scale(1.04);
+  box-shadow:0 20px 45px rgba(255,0,0,.25);
+  border-color:#ff4444;
+}
+
+.car-card img{
+  width:200px;
+  border-radius:12px;
+  margin-bottom:15px;
+}
+
+.car-card h3{
+  margin-bottom:6px;
+}
+
+.car-card p{
+  color:#ccc;
+  font-size:.95rem;
+}
+
+/* === INFO CARD === */
+.info-card{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);
+  padding:30px;
+  border-radius:16px;
+  text-align:center;
+}
+
+/* === FOOTER === */
+footer{
+  text-align:center;
+  padding:30px;
+  color:#aaa;
+  border-top:1px solid rgba(255,255,255,.1);
+  background:rgba(0,0,0,.6);
+  
+}
+
+.logo img:hover{
+  filter:drop-shadow(0 0 12px rgba(255,68,68,.8));
+  transform:scale(1.05);
+  transition:.3s;
+}
+.logo{
+  display:flex;
+  align-items:center;
+}
+
+.logo img{
+  height:46px;
+  width:auto;
+  object-fit:contain;
+  image-rendering:-webkit-optimize-contrast;
+}
+.hero img{
+  width:420px;
+  max-width:90%;
+  height:auto;
+  object-fit:contain;
+  filter:drop-shadow(0 0 25px rgba(255,0,0,.35));
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<header>
+  <div class="logo">
+    <img src="autoverse.png">
+  </div>
+  <nav>
+    <a href="#anasayfa">Ana Sayfa</a>
+    <a href="#arabalar">Arabalar</a>
+    <a href="#hakkinda">Hakkında</a>
+    <a href="#iletisim">İletişim</a>
+  </nav>
+</header>
+
+<div class="hero" id="anasayfa">
+  <img src="autoverse.png">
+  <p>En popüler arabalar, markalar ve otomobil kültürü</p>
+</div>
+
+<div class="brand-filter">
+  <img src="Ferrarilogo.png" onclick="filterCars('ferrari')">
+  <img src="BMW_logo_(gray).svg.png" onclick="filterCars('bmw')">
+  <img src="Ford_logo_flat.svg.png" onclick="filterCars('ford')">
+  <img src="Lamborghini_Logo.svg.png" onclick="filterCars('lamborghini')">
+  <img src="Mercedes-Logo.svg.png" onclick="filterCars('mercedes')">
+  <img src="Bugatti_Logo.png" onclick="filterCars('bugatti')">
+  <img src="Audi_logo_detail.svg.png" onclick="filterCars('audi')">
+  <img src="Volkswagen_logo_2019.svg.png" oncilck="filterCars('volkswagen')">
+  <img src="Peugeot-logo.svg.png" onclick="filterCars('peugeot')">
+  <button onclick="filterCars('all')">Tümü</button>
+</div>
+
+<section id="arabalar">
+<h2>Popüler Arabalar</h2>
+
+<div class="car-grid">
+
+  <div class="car-card" data-brand="ferrari">
+    <img src="Ferrari F8 Tributo-2.jpg">
+    <h3>Ferrari F8 Tributo</h3>
+    <p>İtalya</p>
+    <p>720 HP • V8</p>
+  </div>
+
+  <div class="car-card" data-brand="bmw">
+    <img src="BMW_09.Juli-41.jpg">
+    <h3>BMW M4</h3>
+    <p>Almanya</p>
+    <p>510 HP • I6</p>
+  </div>
+
+  <div class="car-card" data-brand="ford">
+    <img src="ford-mustang-2018.jpg">
+    <h3>Ford Mustang GT</h3>
+    <p>ABD</p>
+    <p>450 HP • V8</p>
+  </div>
+
+  <div class="car-card" data-brand="lamborghini">
+    <img src="lamborghini-aventador_svj-2019-1600-02.avif">
+    <h3>Lamborghini SVJ</h3>
+    <p>İtalya</p>
+    <p>750 HP • V12</p>
+  </div>
+
+  <div class="car-card" data-brand="mercedes">
+    <img src="mercedes.avif">
+    <h3>Mercedes S63 AMG</h3>
+    <p>Almanya</p>
+    <p>612 HP • V8</p>
+  </div>
+ 
+<div class="car-card" data-brand="bmw">
+  <img src="image.webp">
+  <h3>BMW M5 F90</h3>
+  <p>Almanya</p>
+  <p>625 HP * V8</p>
+</div>
+
+<div class="car-card" data-brand="bugatti">
+  <img src="Bugatti_Chiron_1.jpg">
+  <h3>Bugatti Chiron</h3>
+  <p>Fransa</p>
+  <p>1500 HP W16</p>
+</div>
+
+<div class="car-card" data-brand="ferrari">
+  <img src="Ferrari_458_Italia_--_05-18-2011.jpg">
+  <h3>Ferrari 458 İtalia</h3>
+  <p>İtalya</p>
+  <p>575 HP V8</p>
+</div>
+
+<div class="car-card" data-brand="audi">
+  <img src="audi-rs-6-avant-2019.jpg">
+  <h3>Audi RS6 2020</h3>
+  <p>Almanya</p>
+  <p>600 HP V8</p>
+</div>
+
+<div class="car-card" data-brand="audi">
+  <img src="audi-r8-v10-decennium.jpg">
+  <h3>Audi R8</h3>
+  <p>Almanya</p>
+  <p>510 HP V10</p>
+</div>
+ 
+<div class="car-card" data-brand="volkswagen">
+  <img src="vw-golf-r-2021.jpg">
+  <h3>Volkswagen Golf R</h3>
+  <p>Almanya</p>
+  <p>320 HP * I4</p>
+</div>
+
+<div class="car-card" data-brand="peugeot">
+  <img src="Peugeot-406-Taxi-001.webp">
+  <h3>Peugeot 406</h3>
+  <p>Fransa</p>
+  <p>250 HP V6</p>
+</div>
+<div class="car-card" data-brand="peugeot">
+  <img src="407.jpg">
+  <h3>Peugeot 407</h3>
+  <p>Fransa</p>
+  <p>275 HP V6</p>
+</div>
+</div>
+
+
+<div class="car-card" data-brand="bugatti">
+  <img src="bugatti-chiron-pur-sport.webp">
+  <h3>Bugatti Chiron Pur Sport</h3>
+  <p>Fransa</p>
+  <p>1500 HP W16</p>
+</div>
+
+<div class="car-card" data-brand="bugatti">
+  <img src="2021-bugatti-chiron-super-sport-300.jpg">
+  <h3>Bugatti Chiron Super Sport 300+</h3>
+  <p>Fransa</p>
+  <p>1600 HP W16</p>
+</div>
+
+
+<div class="car-card" data-brand="bugatti">
+  <img src="veyron.webp">
+  <h3>Bugatti Veyron Süper Sport</h3>
+  <p>Fransa</p>
+  <p>1200 HP W16</p>
+</div>
+
+
+
+</div>
+</div>
+</section>
+
+<section id="hakkinda">
+<h2>Hakkında</h2>
+<div class="info-card">
+  AutoVerse, otomobil tutkunları için tasarlanmış modern ve premium bir platformdur.
+</div>
+</section>
+
+<section id="iletisim">
+<h2>İletişim</h2>
+<div class="info-card">
+  Email: <span style="color:#ff4444">ornek@mail.com</span><br><br>
+  Instagram: <span style="color:#ff4444">@autoverse</span>
+</div>
+</section>
+
+<footer>
+© 2025 AutoVerse | Tüm Hakları Saklıdır
+</footer>
+
+<script>
+  function filterCars(brand){
+  document.querySelectorAll('.car-card').forEach(car=>{
+    const b = car.dataset.brand?.toLowerCase().trim();
+
+    car.hidden = !(brand === "all" || b === brand.toLowerCase());
+  });
+}
+
+function filterCars(brand){
+  document.querySelectorAll('.car-card').forEach(car=>{
+    const carBrand = car.dataset.brand.toLowerCase().trim();
+
+    car.style.display =
+      brand === 'all' || carBrand === brand.toLowerCase()
+      ? "block" : "none";
+  });
+}
+</script>
+
+
+/* === STAR BACKGROUND === */
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+let stars = [];
+
+function resize(){
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+}
+addEventListener("resize", resize);
+resize();
+
+for(let i=0;i<120;i++){
+  stars.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*1.5,
+    s:Math.random()*.4+.2
+  });
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="white";
+  stars.forEach(star=>{
+    ctx.beginPath();
+    ctx.arc(star.x,star.y,star.r,0,Math.PI*2);
+    ctx.fill();
+    star.y+=star.s;
+    if(star.y>canvas.height) star.y=0;
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
